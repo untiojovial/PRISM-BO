@@ -28,6 +28,7 @@ Se registra en el **mismo proyecto** del protocolo v2 (https://osf.io/49v8u), co
    - la instantánea de `07_repository_snapshot/`;
    - el PDF `02_protocol/PRISM-BO_protocol_v3.pdf`;
    - los ficheros de `08_attachments_for_osf_fields/`.
+   - los cuatro ficheros de `05_development/` que cita el campo de conocimiento previo: `resultados-fase5-desarrollo.md`, `analysis.json`, `eta.json` y `reference-receipt.json`.
 2. **Abrir la plantilla.** Ve a *Registrations → New registration* y elige **OSF Preregistration**.
 3. **Rellenar el formulario.** Copia de `03_osf_fields_en.md` cada bloque en el campo del mismo nombre, en el orden del formulario. Las opciones recomendadas:
    - *Foreknowledge of data or evidence*: **Authors' limited observation of the data could not influence their analysis decisions.**

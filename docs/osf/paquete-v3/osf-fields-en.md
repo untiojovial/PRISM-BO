@@ -9,6 +9,7 @@ Before starting, upload these files to the project's OSF Storage:
 - `PRISM-BO-{{CLOSURE_SHORT}}.zip`
 - `units.json`
 - `phase5.py` and `phase5_analysis.py`
+- from `05_development/`: `resultados-fase5-desarrollo.md`, `analysis.json`, `eta.json` and `reference-receipt.json`
 
 ---
 
@@ -35,8 +36,10 @@ Eduardo Pérez González
 ### License
 
 ```text
-GNU General Public License (GPL) 3.0
+CC-By Attribution 4.0 International
 ```
+
+(As for protocol v2. The code itself stays under GPL-3.0-or-later.)
 
 ### Subject
 
