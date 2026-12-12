@@ -6,7 +6,7 @@ Registered commit (development closure): `{{CLOSURE}}`. Commit hashes, the proto
 
 Before starting, upload these files to the project's OSF Storage:
 - `PRISM-BO_protocol_v3.pdf`
-- `BO-Lifosomal-Illness-{{CLOSURE_SHORT}}.zip`
+- `PRISM-BO-{{CLOSURE_SHORT}}.zip`
 - `units.json`
 - `phase5.py` and `phase5_analysis.py`
 
@@ -314,7 +314,7 @@ Secondary outcomes as listed under the hypotheses.
 ### Context and additional information
 
 ```text
-Repository: https://github.com/untiojovial/BO-Lifosomal-Illness (GPL-3.0-or-later).
+Repository: https://github.com/untiojovial/PRISM-BO (GPL-3.0-or-later).
 Commits:
 - design D10: 117a68c;
 - protocol sealing: 19f4b49, docs/protocolo-v3.md SHA-256 {{PROTOCOL_SHA}};

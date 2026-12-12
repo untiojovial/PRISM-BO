@@ -64,7 +64,7 @@ EOF
 for f in analysis.json reference-receipt.json; do show results/fase5/dev/$f > "$PKG/05_development/$f"; done
 show results/fase5/dev/eta.json > "$PKG/05_development/eta.json"
 show docs/resultados-fase5-desarrollo.md > "$PKG/05_development/resultados-fase5-desarrollo.md"
-git archive --format=zip --prefix=BO-Lifosomal-Illness-$SHORT/ $REG > "$PKG/07_repository_snapshot/BO-Lifosomal-Illness-$SHORT.zip"
+git archive --format=zip --prefix=PRISM-BO-$SHORT/ $REG > "$PKG/07_repository_snapshot/PRISM-BO-$SHORT.zip"
 show experiments/phase5.py > "$PKG/08_attachments_for_osf_fields/phase5.py"
 show experiments/phase5_analysis.py > "$PKG/08_attachments_for_osf_fields/phase5_analysis.py"
 cp "$PKG/04_units/units.json" "$PKG/08_attachments_for_osf_fields/"
@@ -77,9 +77,9 @@ cp "$PKG/04_units/units.json" "$PKG/08_attachments_for_osf_fields/"
   echo "study code unchanged since $REG  OK"
   echo "results/fase5/test and docs/osf/registro-v3.txt at $REG: none  OK"
   echo "eta EuRoC at $REG: $ETA_EUROC m"
-  echo "snapshot: $(unzip -Z1 "$PKG/07_repository_snapshot/BO-Lifosomal-Illness-$SHORT.zip" | wc -l) entries"
+  echo "snapshot: $(unzip -Z1 "$PKG/07_repository_snapshot/PRISM-BO-$SHORT.zip" | wc -l) entries"
   echo "snapshot entries that look like images or reference trajectories (expected: none):"
-  unzip -Z1 "$PKG/07_repository_snapshot/BO-Lifosomal-Illness-$SHORT.zip" \
+  unzip -Z1 "$PKG/07_repository_snapshot/PRISM-BO-$SHORT.zip" \
     | grep -E -i '\.(png|jpe?g|pgm|ppm|tgz)$|groundtruth|state_groundtruth|/poses/[0-9]{2}\.txt$|(^|/)(image_[0-3]|rgb|depth|cam[01])/' \
     | sed 's/^/  /' || echo "  none"
   echo "environment:"; "$PY" -V
@@ -166,7 +166,7 @@ cp "$PKG/02_protocol/PRISM-BO_protocol_v3.pdf" "$PKG/08_attachments_for_osf_fiel
   echo "PRISM-BO · protocol v3 · OSF preregistration package"
   echo
   echo "Registered commit (exactly):   $REG"
-  echo "  GitHub ZIP:                  https://github.com/untiojovial/BO-Lifosomal-Illness/archive/$REG.zip"
+  echo "  GitHub ZIP:                  https://github.com/untiojovial/PRISM-BO/archive/$REG.zip"
   echo "Design D10:                    $(git rev-parse $D10)"
   echo "Protocol sealing commit:       $(git rev-parse $SEAL)"
   echo "Protocol docs/protocolo-v3.md: SHA-256 $PROTOCOL_SHA"
