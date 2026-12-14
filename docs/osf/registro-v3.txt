@@ -1,0 +1,13 @@
+https://osf.io/zu6g3
+
+Registro OSF del protocolo v3 (sección 8, paso 5). Lo envió el autor el 14 de diciembre de 2026, público de inmediato.
+Enlace y estado según el autor; no se han podido comprobar desde el entorno de trabajo, porque api.osf.io no es accesible.
+Plantilla indicada en el paquete: OSF Preregistration.
+Commit registrado (cierre del desarrollo): 78e5ffc0d5902d369a24fcffafa0ccae27d0a71b, etiqueta protocolo-v3-cierre.
+Protocolo docs/protocolo-v3.md, sellado en 19f4b49: SHA-256 3da2f5d85680ffd27ea109f0c1c62d7c28d7f211e9b5faf64fc1275e3ccb3b44.
+eta EuRoC = 0,080 m.
+Paquete entregado al autor para el registro (construido desde 56af94b):
+  PRISM-BO_OSF_prereg_v3_78e5ffc.zip   SHA-256 60c7029b3ecb5ae75561e005c0a470f47e4a532a228d49b41cde84dc905f89d0
+  PRISM-BO_protocol_v3.pdf             SHA-256 4b029da411409faa609b61957435b4752c959e1424392cbeecc4d1403217980f
+DOI: sin anotar; se añadirá cuando OSF lo muestre.
+Ningún paso de test se ha ejecutado antes de este commit. No hay ninguna referencia de test en disco.

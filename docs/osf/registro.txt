@@ -11,5 +11,6 @@ DOI: todavía sin asignar cuando se anotó; se añadirá aquí cuando OSF lo pub
 Ninguna unidad de test se ha ejecutado antes de este commit.
 
 Corrección (14 de diciembre de 2026), según la página del registro en OSF: el tipo de registro es
-«Open-Ended Registration», no «OSF Preregistration» como se anotó arriba, y el registro está bajo embargo.
-La fecha del registro no cambia. Antes de enviar el artículo hay que levantar el embargo o dar un enlace de solo lectura.
+«Open-Ended Registration», no «OSF Preregistration» como se anotó arriba. La página muestra un panel
+«Embargoed registration», pero el autor indica que lo hizo público de inmediato. No se ha podido comprobar desde
+el entorno de trabajo (api.osf.io no es accesible). Antes de enviar el artículo hay que confirmar que es público.
