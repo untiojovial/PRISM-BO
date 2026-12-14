@@ -22,9 +22,9 @@ Este paquete registra la fase 5 (protocolo v3) tal y como queda en el commit de 
 
 ## Pasos en OSF
 
-Se registra en el **mismo proyecto** del protocolo v2 (https://osf.io/49v8u), como registro nuevo.
+Es un **registro nuevo**. https://osf.io/49v8u es el registro del protocolo v2: es una copia congelada y no admite ficheros. Si existe el proyecto del que salió, el registro nuevo se crea desde él; si no, desde OSF Registries, sin proyecto. Los ficheros pueden adjuntarse directamente en los campos del formulario, como se hizo con el v2 (PDF y ZIP del paquete).
 
-1. **Subir archivos.** En *Files → OSF Storage* del proyecto sube:
+1. **Subir archivos** (solo si registras desde un proyecto; si no, adjúntalos en el formulario). En *Files → OSF Storage* del proyecto sube:
    - la instantánea de `07_repository_snapshot/`;
    - el PDF `02_protocol/PRISM-BO_protocol_v3.pdf`;
    - los ficheros de `08_attachments_for_osf_fields/`.
