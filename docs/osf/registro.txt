@@ -9,3 +9,7 @@ Adjuntos: PRISM-BO_protocol_v2.pdf (SHA-256 b62cfc9b22be7427e031a3eb25938b7aaf55
 y PRISM-BO_OSF_prereg_c81b963.zip (SHA-256 a5d49acf7db1d47fe0348f5b7dc1c3fceef4ef835f36b08a1f6fdba43e3a293d), del commit 000fe40.
 DOI: todavía sin asignar cuando se anotó; se añadirá aquí cuando OSF lo publique.
 Ninguna unidad de test se ha ejecutado antes de este commit.
+
+Corrección (14 de diciembre de 2026), según la página del registro en OSF: el tipo de registro es
+«Open-Ended Registration», no «OSF Preregistration» como se anotó arriba, y el registro está bajo embargo.
+La fecha del registro no cambia. Antes de enviar el artículo hay que levantar el embargo o dar un enlace de solo lectura.
