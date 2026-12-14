@@ -8,6 +8,9 @@ results/replays/*.log
 results/fase3/**/replays/**/*.log[0-9]
 results/fase3/**/replays/**/*.worker[0-9]
 results/fase3/**/replays/**/*.partial
+results/fase5/**/replays/**/*.log[0-9]
+results/fase5/**/replays/**/*.worker[0-9]
+results/fase5/**/replays/**/*.partial
 # LaTeX build products of the manuscript (build with latexmk in paper/)
 paper/*.aux
 paper/*.bbl
