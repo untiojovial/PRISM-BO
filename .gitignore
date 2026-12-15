@@ -21,3 +21,7 @@ paper/*.log
 paper/*.out
 paper/main.pdf
 paper/submission/*.pdf
+# Build products of the Elsevier version (paper/ras/make.py and latexmk)
+paper/ras/ras.*
+!paper/ras/ras.tex
+paper/ras/build.log

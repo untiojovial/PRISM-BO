@@ -1,0 +1,7 @@
+Highlights
+
+- Exact early stopping of replay audits that compare two SLAM configurations
+- Cheapest certificate is a threshold cut; cheapest refutation, a matching
+- Competitive bounds for online audits, the main ones machine-checked in Lean
+- Two preregistered ORB-SLAM3 studies confirm the saving in replay cost
+- Safety not confirmed: harm arose where run-to-run noise exceeded tolerance

@@ -325,6 +325,20 @@ Las réplicas que deciden ya no se pueden adaptar al desenlace, porque este se m
 
 **10. Qué puede cambiar el desarrollo.** Solo η de EuRoC, mediante la regla del punto 4, y los fallos de código que aparezcan, que se corrigen con pruebas. Cualquier otro cambio motivado por el desarrollo se anota aquí con fecha antes del sellado y se informa en el artículo.
 
+## D11 · Revista de destino definitiva (15 de diciembre de 2026)
+
+**Contexto.** D6 fijó IEEE Transactions on Robotics como destino y Autonomous Robots como alternativa. Al preparar el envío se vio lo siguiente:
+- T-RO cobra 175 $ por cada página que pase de 12, hasta un máximo de 20. Con las 18 páginas del manuscrito serían unos 1050 $ si lo aceptan. El autor es investigador independiente y no tiene financiación.
+- Recortarlo a 12 páginas obligaría a sacar las demostraciones y gran parte de los análisis.
+- Autonomous Robots no garantiza Q1 en JCR.
+
+**Decisión del autor.** El destino es *Robotics and Autonomous Systems* (Elsevier). Es Q1 en SJR y está en la frontera entre Q1 y Q2 en JCR, según fuentes secundarias; los cuartiles oficiales no se pudieron consultar desde el entorno de trabajo. Publicar en ella es gratis sin acceso abierto, y no tiene un límite estricto de páginas. Se descartaron también IJRR (más exigente y lenta) y Journal of Field Robotics (no encaja).
+
+**Qué cambia.** Solo dónde se publica. No cambia ninguna hipótesis, métrica, umbral ni resultado de los protocolos registrados.
+- La versión de Elsevier se genera desde el manuscrito IEEE con `paper/ras/make.py`, así que el texto sigue teniendo una sola fuente.
+- `paper/ras/package.sh` construye el paquete de envío.
+- Los pasos del autor están en [pasos-envio.md](pasos-envio.md).
+
 ## Apéndice · Desviaciones del protocolo v3 sellado
 
 Protocolo v3 sellado el 8 de diciembre de 2026 (huella en [osf/sello-v3.txt](osf/sello-v3.txt)). No hay desviaciones del protocolo. Se anotan, para que conste, los cambios de código posteriores al sellado y un detalle de orquestación del desarrollo. Ninguno cambia una hipótesis, una regla, una métrica ni un umbral.

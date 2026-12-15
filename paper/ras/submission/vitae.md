@@ -1,0 +1,1 @@
+**Eduardo Pérez González** is a mechatronics engineer with a master's degree in Robotics, Graphics and Computer Vision, and works as an independent researcher. Research interests: visual SLAM, the evaluation of robot software, and preregistered experiments in robotics.

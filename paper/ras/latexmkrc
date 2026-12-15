@@ -1,0 +1,3 @@
+# The Elsevier version reads figures, generated numbers and the bibliography from paper/.
+ensure_path('TEXINPUTS', '..//');
+ensure_path('BIBINPUTS', '..//');

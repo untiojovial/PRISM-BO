@@ -2,6 +2,14 @@
 
 `main.tex` es el manuscrito, en inglés, con la plantilla `IEEEtran` (modo `journal`) de IEEE Transactions on Robotics. El resto del proyecto sigue en español. Última revisión: 15 de diciembre de 2026.
 
+**Revista de destino: Robotics and Autonomous Systems (Elsevier), decisión D11.** La versión que se envía es la de [ras/](ras/). `ras/make.py` la genera desde `main.tex`, que sigue siendo la única fuente del texto, con la clase `elsarticle` (48 páginas en formato *preprint*). `ras/package.sh DIRECTORIO` construye el paquete de envío:
+
+- el manuscrito en PDF y en un solo `.tex` autocontenido;
+- los *highlights*, la carta y la declaración de intereses;
+- la declaración de IA y la de disponibilidad de datos, para el formulario.
+
+Los pasos del autor están en [docs/pasos-envio.md](../docs/pasos-envio.md). La versión IEEE (T-RO) y su carpeta `submission/` quedan como referencia.
+
 **Estado.**
 - **Compila** con `latexmk -pdf main.tex`: 18 páginas, sin errores ni cajas desbordadas. La primera versión que se envía a T-RO admite hasta 18 páginas (conviene comprobarlo en la página oficial de la revista antes de enviar).
 - **Título:** «Exact Early Stopping for Replay-Based Comparison of Visual SLAM Configurations under Unknown Run Coupling». El método se presenta como auditoría de dos configuraciones (candidata e incumbente) con emparejamiento desconocido; la transferencia es el caso de uso. El certificado se refiere al proxy de estabilidad en la ventana auditada; el daño geométrico se mide aparte, y el artículo informa de que el proxy no lo predijo.
@@ -95,6 +103,6 @@ Requiere una distribución TeX con `IEEEtran`, `amsmath`, `amsthm`, `booktabs`, 
 1. **Resultados de las fases 3, 4 y 5:** incorporados (los de la fase 5, el 15 de diciembre de 2026).
 2. **Prioridad:** las atribuciones a Sui y Tang (2026) están cotejadas con su versión 1 de arXiv. Faltan las fuentes primarias de información con precio que solo conocemos por relatos secundarios, entre ellas Cicalese y Milanič (2011) ([memorando](../docs/fase0-prioridad.md)).
 3. **Revisión humana completa** de cada demostración por el autor, y declaración del uso de IA según la política de la revista.
-4. **Revista:** IEEE Transactions on Robotics, por la regla D6 fijada antes del test. Formato adaptado a `IEEEtran` (18 páginas). Según su página de autores, T-RO cobra 175 $ por cada página que pase de 12 (unos 1050 $ con 18 páginas); la alternativa de D6, Autonomous Robots, es gratuita sin acceso abierto. Decide el autor (paso 0 de [docs/pasos-envio.md](../docs/pasos-envio.md)). Falta que el autor confirme en la página de la revista el límite de páginas y la política sobre IA, y decida si publica antes el preprint en arXiv.
+4. **Revista:** *Robotics and Autonomous Systems* (decisión D11, que sustituye a la regla D6 por el coste de páginas de T-RO). Antes era IEEE Transactions on Robotics, por la regla D6 fijada antes del test. Formato adaptado a `IEEEtran` (18 páginas). Según su página de autores, T-RO cobra 175 $ por cada página que pase de 12 (unos 1050 $ con 18 páginas); la alternativa de D6, Autonomous Robots, es gratuita sin acceso abierto. Decide el autor (paso 0 de [docs/pasos-envio.md](../docs/pasos-envio.md)). Falta que el autor confirme en la página de la revista el límite de páginas y la política sobre IA, y decida si publica antes el preprint en arXiv.
 5. **Afiliación y declaración del uso de IA:** completadas (15 de diciembre de 2026). Falta que el autor lea y confirme la declaración.
 6. **Registros de OSF públicos:** comprobar que https://osf.io/49v8u (estudio 1) y https://osf.io/zu6g3 (estudio 2) se ven sin iniciar sesión. Si alguno sigue en embargo, levantarlo o dar a los revisores un enlace de solo lectura. Anotar el DOI del estudio 2 en `docs/osf/registro-v3.txt`.

@@ -1,0 +1,1 @@
+Code, sealed records, tests and the Lean formalization are public under GPL-3.0-or-later at https://github.com/untiojovial/PRISM-BO. The registrations of the two studies are at https://osf.io/49v8u (Study 1) and https://osf.io/zu6g3 (Study 2). KITTI, TUM RGB-D and EuRoC MAV images and reference trajectories are available from their publishers and are not redistributed.
