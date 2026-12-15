@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from experiments import datasets, phase5 as v3, phase5_analysis as an
+from experiments import datasets, phase5 as v3, phase5_analysis as an, phase5_report as rep
 from experiments.phase3 import euroc_sensor
 from prism import max_harm
 
@@ -300,6 +300,33 @@ class Analysis(unittest.TestCase):
         self.assertEqual(sorted(set(np.round(boots, 6))), [0.0, 0.5, 1.0])
         empty, dropped = an.cluster_bootstrap(clusters, lambda cs: None, 10)
         self.assertEqual((len(empty), dropped), (0, 10))
+
+
+class Report(unittest.TestCase):
+    """The manuscript's numbers for protocol v3 come from the sealed records and agree with the analysis."""
+
+    def setUp(self):
+        if not (v3.OUT["test"] / "analysis.json").exists():
+            self.skipTest("no protocol v3 test analysis")  # pragma: no cover
+
+    def test_macros_agree_with_the_analysis(self):
+        import json
+        test = json.loads((v3.OUT["test"] / "analysis.json").read_text())
+        dev = json.loads((v3.OUT["dev"] / "analysis.json").read_text())
+        eta = json.loads((v3.OUT["dev"] / "eta.json").read_text())
+        records, _ = an.load("test")
+        dev_records = [rec for rec in an.load("dev")[0] if rec["dataset"] == "euroc"]
+        out = rep.macros(test, dev, eta, records, dev_records)
+        self.assertTrue(all(k.isalpha() for k in out))
+        self.assertEqual(int(out["vtAuth"]), test["p1"]["authorized"])
+        self.assertEqual(int(out["vtHarmAuth"]), test["p1"]["harmful"])
+        self.assertEqual(int(out["vtCauseAte"]) + int(out["vtCauseNoAte"]) + int(out["vtCauseCoverage"]),
+                         test["p1"]["harmful"])
+        self.assertEqual(int(out["vtEurocAuth"]) + int(out["vtTumAuth"]), test["p1"]["authorized"])
+        self.assertLessEqual(int(out["vtQuietHarmAuth"]), int(out["vtHarmAuth"]))
+        rows = rep.unit_rows(test, records)
+        self.assertEqual(len(rows), test["units"])
+        self.assertEqual(sum(int(r.split(" & ")[3]) for r in rows), test["p1"]["harmful"])
 
 
 if __name__ == "__main__":

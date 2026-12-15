@@ -37,6 +37,7 @@
 \input{generated/followup-macros}
 \input{generated/rulechoice-macros}
 \input{generated/conjecture-macros}
+\input{generated/vt-macros}
 \input{fig-saving}
 \makeatletter\newcommand{\rows}[1]{\@@input #1 }\makeatother % expandable, for tabular bodies
 \newcommand{\Cstar}{C^{*}}
@@ -59,17 +60,19 @@ incumbent's by more than a margin in at most $h$ of $n$ comparisons. The
 cheapest certificate is a single-threshold cut; the cheapest refutation, a
 minimum-cost matching. For valid and complete online rules we prove lower
 bounds of $2(h+1)$ when authorizing and $2n-h$ when refuting; a balance rule
-guarantees $2(h+1)$ and $2n$, and the cut rule we used $n+h+1$ and $2n$. In a preregistered study with ORB-SLAM3 on \testOrbUnits{} held-out
-KITTI and TUM RGB-D sequences, the cut rule always reached the full panel's
-decision and saved \testOrbMean\% of the replay time (one-sided 95\% lower
-bound \testOrbLowerFine\%; preregistered threshold 10\%), whereas shortcuts
-without a guarantee changed \baseShortcutChangedMin{} to
-\baseShortcutChangedMax{} of the \testOrbUnits{} decisions. The registered
-stability loss, however, showed no detectable association with trajectory
-error. An exploratory re-audit of the same replays with a loss against the
-reference, specified before it was computed, authorized neither of the two
-comparisons harmful on the audited window, but did not carry over to a later
-window and failed with a dense backend whose replays exceeded the loss's cap.
+guarantees $2(h+1)$ and $2n$, and the cut rule we used $n+h+1$ and $2n$. Two
+preregistered ORB-SLAM3 studies tested it. In the first, on
+\testOrbUnits{} held-out KITTI and TUM RGB-D sequences, it always reached the
+full panel's decision and saved \testOrbMean\% of the replay time (lower bound
+\testOrbLowerFine\%), but the registered stability loss did not track
+trajectory error. The second froze a loss against the
+reference and a saturation guard and audited \vtPairs{} comparisons on
+\vtUnits{} new EuRoC and TUM RGB-D sequences: the rule saved \vtSaving\%
+(lower bound \vtSavingLower\%), \vtOrder{} points more than random orders, but
+\vtRate\% of the authorized comparisons were harmful (upper bound \vtUpper\%,
+above the registered 10\%), so the safety hypothesis was not confirmed. In an exploratory analysis, every harmful authorization fell in a
+sequence whose run-to-run variation exceeded the tolerance or whose tracking
+failed.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -91,7 +94,7 @@ a comparison needs.
 
 Two features of SLAM make the question non-trivial. Replays are expensive: each
 one starts a fresh process and map and processes a window of images, about
-22~s per replay in our study. And multithreaded backends are not repeatable:
+22~s per replay in Study~1. And multithreaded backends are not repeatable:
 the same configuration on the same perturbed input gives a different trajectory
 each time (Section~\ref{sec:prior}). The pairing between a run of the candidate
 and a run of the incumbent under the same perturbation is therefore not
@@ -137,19 +140,22 @@ The contributions are the following.
   \item A sensitivity analysis to partial knowledge of the coupling, with a
   closed-form breaking point and an exact $O(n^4)$ certification cost
   (Section~\ref{sec:gamma}).
-  \item A preregistered study with ORB-SLAM3~\cite{campos2021orbslam3} on 22
-  held-out KITTI~\cite{geiger2012kitti} and TUM RGB-D~\cite{sturm2012tum}
-  sequences, with an exploratory dense backend, and exploratory diagnostics
-  of the sealed panels (Sections~\ref{sec:setup}--\ref{sec:exploratory}). The
+  \item A preregistered study (Study~1) with ORB-SLAM3~\cite{campos2021orbslam3}
+  on 22 held-out KITTI~\cite{geiger2012kitti} and TUM RGB-D~\cite{sturm2012tum}
+  sequences, with an exploratory dense backend and exploratory diagnostics of
+  the sealed panels (Sections~\ref{sec:setup}--\ref{sec:exploratory}). The
   confirmed saving is modest, but it comes with the decision of the full panel
   every time. The registered stability proxy did not predict trajectory error,
   and the comparisons authorized and then harmful coincided with its
-  saturation, where the loss no longer measures the size of the drift.
-  An exploratory re-audit of the same replays with a loss against the
-  reference, specified before it was computed, removed the harmful
-  authorizations on the audited window with ORB-SLAM3 and separated the cut
-  rule from a random order, but did not carry over to another window and failed
-  with the dense backend.
+  saturation. An exploratory re-audit of the same replays with a loss against
+  the reference removed the harmful authorizations on the audited window.
+  \item A second preregistered study (Study~2, Section~\ref{sec:v3}) that froze
+  that loss and a saturation guard and tested them on \vtPairs{} comparisons in
+  \vtUnits{} new EuRoC MAV~\cite{burri2016euroc} and TUM RGB-D sequences. It
+  confirmed the saving and the advantage of the cut rule over random orders,
+  and measured the elapsed time of a batched variant, but did not confirm the
+  safety hypothesis: \vtRate\% of the authorized comparisons were harmful, with
+  an upper bound above the registered 10\%.
 \end{enumerate}
 The main theorems are machine-checked in Lean~4, and code, sealed records and
 proofs are public (see the Reproducibility statement at the end).
@@ -515,6 +521,9 @@ Sequential cuts & $\le n+h+1$; $2(h+1)$ if $h\in\{0,n-1\}$ (conj.\ always) & $\l
 
 \section{Experimental setup}\label{sec:setup}
 
+This section describes Study~1; Section~\ref{sec:v3} lists what Study~2
+changed.
+
 \paragraph*{Backends and data} ORB-SLAM3~\cite{campos2021orbslam3} runs in
 stereo on KITTI odometry~\cite{geiger2012kitti} and in RGB-D mode on TUM
 RGB-D~\cite{sturm2012tum}, with the published calibration and a fresh process
@@ -523,7 +532,7 @@ frame at half resolution, is an exploratory second backend on TUM only. Each
 sequence is cut into three disjoint 300-frame windows (Fig.~\ref{fig:pipeline}):
 search $[0,300)$, audit $[300,600)$ and evaluation $[600,900)$, about 30~s of
 driving on KITTI and 10~s on TUM. Such windows rarely contain a loop closure, so
-the study exercises tracking and local mapping more than loop closing.
+Study~1 exercises tracking and local mapping more than loop closing.
 
 \paragraph*{Configurations} Each backend has six configurations on a $3\times2$
 grid (Table~\ref{tab:configs}). For ORB-SLAM3 they set the number of ORB
@@ -603,7 +612,7 @@ KITTI and $0.005$~m on TUM, doubled when the development repeat noise exceeded
 $\eta/2$; this rule set the test value to $0.010$~m on TUM for ORB-SLAM3 and
 kept $0.005$~m for Open3D.
 
-\section{Preregistered study}\label{sec:prereg}
+\section{Study 1: preregistration}\label{sec:prereg}
 
 \subsection{Prior studies}\label{sec:prior}
 \paragraph*{Sealed pilot} On KITTI with ORB-SLAM3, sequence 00 served as archive
@@ -701,10 +710,30 @@ $\Delta$ATE ($r_s=\devOrbRho$). The descriptive calibration
 certified no margin with \devOrbCalibScenes{} scenes, as expected. With Open3D,
 one configuration diverged on five of ten TUM units; the audit declined all of
 them, and the fixed random order (\devDenseFracRandom\% of the full cost) beat
-the cut rule (\devDenseFracCuts\%). Table~\ref{tab:dev-units} in the appendix
-lists every development decision.
+the cut rule (\devDenseFracCuts\%). Table~\ref{tab:dev-units} lists every
+development decision.
 
-\section{Confirmatory results}\label{sec:results}
+\begin{table*}[t]
+\centering
+\caption{Development decisions (descriptive), with the columns of
+Table~\ref{tab:test-units}; harm uses $\eta$ fixed in development.}
+\label{tab:dev-units}
+\footnotesize
+\begin{tabular}{@{}lllrrrrrl@{}}
+\toprule
+Unit & Pair & Decision & $\nu$ & $d$ & Replays & $D$ (\%) & $\Delta$ATE & Harm \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{ORB-SLAM3}} \\
+\rows{generated/devOrb-units.tex}
+\midrule
+\multicolumn{9}{@{}l}{\emph{Open3D dense RGB-D odometry (exploratory)}} \\
+\rows{generated/devDense-units.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\section{Study 1: confirmatory results}\label{sec:results}
 
 The test ran only after the OSF registration was committed; the code refuses
 test units otherwise. Every test decision was committed when made, and the
@@ -882,7 +911,7 @@ Unit & Pair & Decision & $\nu$ & $d$ & Replays & $D$ (\%) & $\Delta$ATE & Harm \
 \end{tabular}
 \end{table*}
 
-\section{Exploratory analyses}\label{sec:exploratory}
+\section{Study 1: exploratory analyses}\label{sec:exploratory}
 The analyses in this section were chosen after the confirmatory results were
 known. They use only the sealed panels, the stored replays and the references,
 with no new replay, and are not part of the registration.
@@ -973,7 +1002,8 @@ says little about another. And with Open3D the geometric loss failed as the
 proxy did. Its perturbed replays drifted beyond the cap in \geoDenseGeoCapped\% of the atoms (\geoDenseGeoCappedTwo\% at $2D$), and \geoDenseGeoAuditAuthHarm{} of its
 \geoDenseGeoAuth{} authorizations were harmful on the audit window. The audit
 needs a loss that measures what matters and does not saturate; given one, the
-exact rule delivers its decision at a lower cost.
+exact rule delivers its decision at a lower cost. Study~2
+(Section~\ref{sec:v3}) tested this loss prospectively.
 
 \begin{table}[t]
 \centering
@@ -1061,6 +1091,170 @@ only one mandatory atom per row (two pending), the cut rule would have saved
 \diagDesignOneCeiling\%); with no mandatory atom, \diagDesignZeroCuts\% and
 \diagDesignZeroRandom\% (ceiling \diagDesignZeroCeiling\%). The decisions are those of the full panel. Wider pending intervals raise both savings but leave the cut rule's advantage over a random order small.
 
+\section{Study 2: a prospective test of the geometric loss}\label{sec:v3}
+
+Study~1 left the geometric loss and the guard as exploratory findings. Study~2
+froze both and tested them on sequences never used before. Its protocol was
+sealed by commit and SHA-256 digest before any reference of the new units was
+opened. It was registered on OSF (\url{https://osf.io/zu6g3}) together with the
+commit that closed development and fixed $\eta$, before any test step; the
+code refuses test steps without that registration.
+
+\paragraph*{Design} The units are \vtEurocUnits{} EuRoC MAV
+sequences~\cite{burri2016euroc} in stereo and \vtTumUnits{} static TUM RGB-D
+sequences with a public reference that Study~1 did not use, six of them
+shorter than 900 frames. Development used one EuRoC sequence per place, drawn
+by lottery (MH\_05\_difficult, V1\_02\_medium and V2\_01\_easy), and TUM
+fr1\_floor. On each unit the audit decides all 30 ordered pairs of the six
+ORB-SLAM3 configurations (Table~\ref{tab:configs}), with the panel of Study~1
+($n=8$, $K=3$, $h=2$, $\varepsilon=0.03$) on the audit window. The atom loss is
+that of Section~\ref{sec:exploratory}, $0.7\min(1,\mathrm{ATE}/D)+0.3\,(1-q)$
+against the reference, with $D=0.7\,\eta/0.03$; on EuRoC the reference is the
+centre of the left camera. The guard runs online (Section~\ref{sec:discussion})
+and withholds authorization when at least 12 of the 24 atoms of an arm are
+capped. Prices are the CPU seconds of each replay, so that units can run in
+parallel, and the saving is the share of the full panel's cost not bought,
+with the guard's purchases charged. The comparator is the mean over 512
+random orders.
+
+\paragraph*{Outcome and harm} After the decisions of all units were committed,
+each configuration ran five more times without perturbation, with new seeds.
+A configuration's ATE is the mean over its runs with an ATE, if at least three
+have one, and its coverage the mean share of frames with a pose. A pair is
+harmful if the candidate's coverage drops by more than five points, its ATE
+exceeds the incumbent's by more than $\eta$, or it has no ATE while the
+incumbent has one. On TUM $\eta=\vtEtaTum$~m, the value of Study~1. On EuRoC a
+sealed rule set $\eta$ in development: start at 0.01~m and double, at most
+three times, while the 90th percentile of the ATE differences between
+independent nominal runs exceeds $\eta/2$ or more than 20\% of the atoms reach
+$D$. Because the loss needs the reference, references were opened before
+deciding. The decisions cannot adapt to the outcome, which comes from runs made
+after they were committed.
+
+\paragraph*{Hypotheses} Each is one-sided at level $0.05/3$, with a percentile
+bootstrap over sequences (10{,}000 resamples). P1: the upper bound of
+$P(\text{harmful}\mid\text{authorized})$ on the audit window is below 0.10,
+and at least half of the harmless pairs are authorized. P2: the lower bound of
+the mean of the cut rule's saving minus the random orders' is above 0. P3: the
+lower bound of the mean saving is above 0.10. Secondary, descriptive endpoints
+include the later window, the proxy of Study~1 on the same replays, the guard
+and the elapsed time with four workers.
+
+\paragraph*{Development} The rule doubled $\eta$ \vtDevDoublings{} times and
+stopped at its cap, $\eta=\vtEtaEuroc$~m, with the 90th percentile of the
+repeat noise (\vtDevNoise~m) still above $\eta/2$; one sequence,
+\vtDevNoisyUnit, carried most of it (\vtDevNoisyP~m). The four development
+units gave \vtDevHarmAuth{} harmful of \vtDevAuth{} authorizations on the audit
+window and \vtDevLaterHarmAuth{} on the later window of fr1\_floor, where three
+configurations lost part of their coverage. Nothing in the protocol changed.
+
+\begin{table}[t]
+\centering
+\caption{Study 2: primary hypotheses on the audit window. Bounds are one-sided
+at level $1-0.05/3$ (cluster bootstrap over sequences). Only the first column
+is confirmatory.}
+\label{tab:v3}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& All & EuRoC & TUM \\
+\midrule
+Units / ordered pairs & \vtUnits/\vtPairs & \vtEurocUnits/\vtEurocPairs & \vtTumUnits/\vtTumPairs \\
+Harmful / authorized & \vtHarmAuth/\vtAuth & \vtEurocHarmAuth/\vtEurocAuth & \vtTumHarmAuth/\vtTumAuth \\
+P1: rate, \% (upper) & \vtRate{} (\vtUpper) & \vtEurocRate{} (\vtEurocUpper) & \vtTumRate{} (\vtTumUpper) \\
+P1: harmless authorized, \% & \vtPower & \vtEurocPower & \vtTumPower \\
+P2: cuts $-$ random, points (lower) & \vtOrder{} (\vtOrderLower) & \vtEurocOrder{} (\vtEurocOrderLower) & \vtTumOrder{} (\vtTumOrderLower) \\
+P3: saving, \% (lower) & \vtSaving{} (\vtSavingLower) & \vtEurocSaving{} (\vtEurocSavingLower) & \vtTumSaving{} (\vtTumSavingLower) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph*{Results} P1 was not confirmed (Table~\ref{tab:v3}):
+\vtHarmAuth{} of the \vtAuth{} authorized comparisons were harmful
+(\vtRate\%, two-sided 95\% interval \vtRateLow--\vtRateHigh\%), and the upper
+bound, \vtUpper\%, exceeds the registered 10\%; \vtHarmlessAuth{} of the
+\vtHarmless{} harmless comparisons were authorized. P2 and P3 were confirmed:
+the cut rule saved \vtSaving\% of the full panel's cost (lower bound
+\vtSavingLower\%), \vtOrder{} points more than random orders (lower bound
+\vtOrderLower). On EuRoC alone all three would hold; on TUM neither P1 nor P3
+would. The harmful authorizations lie in \vtHarmUnits{} of the \vtUnits{}
+sequences (Table~\ref{tab:v3-units}; one-sided 95\% Clopper--Pearson bound
+on that share \vtHarmUnitsUpper\%). \vtCauseAte{} exceed $\eta$ in ATE, by
+\vtEurocHarmAteMin--\vtEurocHarmAteMax~cm on EuRoC V1\_03\_difficult against
+$\eta=8$~cm and by \vtTumHarmAteMin--\vtTumHarmAteMax~cm on TUM. In
+\vtMoreCoverageHarm{} of them, on fr2\_pioneer\_360, the candidate covered
+\vtMoreCoverageMin{} to \vtMoreCoverageMax{} points \emph{more} of the window
+than the incumbent, so the two ATEs average different frames; the sealed
+definition counts them as harmful. \vtCauseNoAte{} are candidates that kept no
+ATE in the outcome runs on fr3\_str\_notex\_far, although their panels had
+looked better than the incumbents'; \vtCauseCoverage{} are coverage drops.
+\vtUndeterminedAuth{} of the \vtUndetermined{} undetermined pairs were
+authorized.
+
+\begin{table}[t]
+\centering
+\caption{Study 2 per test unit (30 ordered pairs each): authorized, harmful and
+authorized-and-harmful pairs on the audit window; saving of the cut rule (guard
+included) and mean of the random orders (\%); and, exploratory, the 90th
+percentile of run-to-run ATE differences over $\eta$. $^\dagger$: some
+configuration lost tracking in an outcome run.}
+\label{tab:v3-units}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Unit & Auth. & Harm. & Both & Cuts & Random & Noise/$\eta$ \\
+\midrule
+\rows{generated/vt-units.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph*{Secondary endpoints} On the later window, where
+\vtLaterUnits{} sequences have one, \vtLaterHarmAuth{} of \vtLaterAuth{}
+authorizations were harmful (\vtLaterRate\%, upper bound \vtLaterUpper\%). The
+stability proxy of Study~1, computed on the same replays, authorized
+\vtProxyAuth{} comparisons, \vtProxyHarmAuth{} of them harmful
+(\vtProxyRate\%), and agreed with the geometric loss on \vtProxyAgree\% of the
+pairs. The guard fired on \vtGuardFires{} of the \vtCertified{} certified
+pairs, \vtGuardTopFires{} of them on \vtGuardTopUnit, and withdrew
+\vtGuardWithheldHarm{} harmful and \vtGuardWithheldHarmless{} harmless
+authorizations for \vtGuardExtra{} extra replays; \vtAtomsCap{} of the
+\vtAtoms{} audited atoms were capped and \vtAtomsFew{} had fewer than six
+frames. The panel difference and $\Delta$ATE had $r_s=\vtRho$ over \vtRhoPairs{}
+pairs, against \vtDevRho{} in development. With $\eta$ halved, \vtHalfEtaHarm{}
+authorizations were harmful (upper bound \vtHalfEtaUpper\%); with $1.5\,\eta$,
+\vtMoreEtaHarm{} (\vtMoreEtaUpper\%).
+
+\paragraph*{Elapsed time} One pair per unit was audited again with fresh
+replays and four concurrent workers on a dedicated machine, under three
+schedules: the full panel; sequential cuts, which run the mandatory replays in
+parallel and then buy one replay per round; and batched cuts, which buy up to
+four vertices of the current optimistic certificate per round. Batching keeps
+the stopping test, so it reaches the decision of the full panel on the same
+replays. The mean elapsed time was \vtLatFull~s for the full panel,
+\vtLatCuts~s for sequential cuts (ratio \vtLatCutsRatio) and \vtLatBatch~s for
+batched cuts (ratio \vtLatBatchRatio), which were faster than the full panel on
+\vtLatBatchFaster{} of the \vtUnits{} units, whereas sequential cuts were
+slower on \vtLatCutsSlower. Over all \vtPairs{} pairs, sequential and batched
+cuts took \vtRoundsCuts{} and \vtRoundsBatch{} rounds on average. Fresh replays reproduced the original
+decision on \vtAgreeFull, \vtAgreeCuts{} and \vtAgreeBatch{} of the
+\vtUnits{} units: with a nondeterministic backend the decision depends on which
+runs fill the panel.
+
+\paragraph*{Run-to-run noise (exploratory)} After the results were known we
+computed, per unit, the 90th percentile of the ATE differences between the
+independent nominal runs (Table~\ref{tab:v3-units}). In the \vtQuietUnits{}
+units where it stayed below $\eta$ and every configuration tracked the whole
+window, \vtQuietHarmAuth{} of \vtQuietAuth{} authorizations were harmful. Every
+harmful authorization came from a unit whose noise exceeded $\eta$ or where a
+configuration lost tracking. On TUM, $\eta$ was inherited from Study~1 rather
+than calibrated, and the noise exceeded it in \vtNoisyTum{} of the
+\vtTumUnits{} units. Where runs of one configuration differ by more than the
+tolerance, eight rows of three atoms do not represent the variability that
+later decides harm. This is a hypothesis for a further study, not a result.
+
 \section{Discussion}\label{sec:discussion}
 
 \paragraph*{What the audit is for} The exact stopping test is the practical
@@ -1075,7 +1269,8 @@ validating. The rule that chooses the next replay mattered less than the theory
 suggests on the registered panels: the cut rule beat balance, cheapest first
 and rounds by one to four points, and a random order by a margin we could not
 resolve. With the geometric loss it saved \fuOrbGeoCutsMinusRandom{} points
-more than random orders ([\fuOrbGeoCutsMinusRandomCi]). Its worst-case
+more than random orders ([\fuOrbGeoCutsMinusRandomCi]) and, prospectively in
+Study~2, \vtOrder{} points (lower bound \vtOrderLower). Its worst-case
 guarantees, and the balance rule's, matter when prices differ widely or when
 the audit meets adversarial panels, which our panels were not.
 
@@ -1092,12 +1287,14 @@ and \fuOrbLatencyFour\% with four; with Open3D, \fuDenseLatencyOne,
 machine time, not latency, once two replays can run at once. Rounds is the natural
 batch rule: it buys a whole optimistic certificate at once and keeps the
 $2(h+1)$ guarantee when authorizing, at the price of being unbounded when
-refuting and \diagRoundsDiff{} points of saving here. With $p$ workers, an audit
-can buy the $p$ cheapest vertices of the current optimistic certificate; we
-have not analysed this variant.
+refuting and \diagRoundsDiff{} points of saving here. Study~2 measured a
+batched variant that buys up to $p=4$ vertices of the current optimistic
+certificate per round: it took \vtLatBatchRatio{} of the full panel's elapsed
+time, against \vtLatCutsRatio{} for sequential cuts. Batching keeps the
+decision exact; we have not analysed its competitive ratio.
 
 \paragraph*{Coupling} Not assuming the pairing cost \the\numexpr\testOrbPhysicalOk-\testOrbFreeOk\relax{}
-authorizations in the test, and for four of them any departure from the
+authorizations in the test of Study~1, and for four of them any departure from the
 physical pairing would have done so. The free coupling is the right model when
 a shared seed does not fix a shared realization: multithreaded backends, where
 the seed explained 0.50 to 0.92 of the variance of the loss on one short window
@@ -1113,75 +1310,77 @@ configuration dependent.
 \paragraph*{Recommendations for deployment} The registered loss compares each
 configuration with itself, so it rewards consistent failure, and it saturates
 once drift exceeds $d_0$, which happened in every atom of at least one arm in
-two ORB-SLAM3 test panels on TUM. The audit cannot detect either problem. Three
-practices follow from these data; they were derived after the fact and have
-not been tested prospectively. (i)~Validate the loss on the window it audits
-and, where a reference exists for that window, audit with a loss against it,
-as in Table~\ref{tab:geometric}. (ii)~Report with each decision the share of
-capped atoms in each arm, and withhold authorization when at least half of the
-atoms of either arm are capped, since a certificate there compares ceilings.
-On the test panels this guard would have withheld both comparisons that were
-authorized and then harmful, one per backend, at the cost of
+two ORB-SLAM3 test panels on TUM. The audit cannot detect either problem. Four
+practices follow; the first three were derived from Study~1 after the fact,
+and Study~2 then tested the first two prospectively. (i)~Where a reference
+exists for the audited window, audit with a loss against it. In Study~2 it
+halved the rate of harmful authorizations of the stability proxy on the same
+replays (\vtRate\% against \vtProxyRate\%), but its upper bound stayed above
+10\%. (ii)~Report with each decision the share of capped atoms in each arm,
+and withhold authorization when at least half of the atoms of either arm are
+capped, since a certificate there compares ceilings. An audit that stops early
+has not seen every atom, so the guard runs on the replayed ones: with $s$
+capped atoms seen and $u$ pending in an arm, it fires when $s\ge12$, cannot
+fire when $s+u<12$, and otherwise buys pending atoms of that arm; its
+decisions are then those of the guard on the full panel. On the Study~1 panels
+it would have withheld both comparisons authorized and then harmful, one per
+backend, at the cost of
 \the\numexpr\diagSatAuthorizedHalf+\diagDenseSatAuthorizedHalf-2\relax{} other
-authorizations, harmless or without defined geometry on the evaluation window.
-An audit that stops early has not seen every atom, so the guard must run on
-the replayed ones: with $s$ capped atoms seen and $u$ pending in an arm, it
-fires when $s\ge12$, cannot fire when $s+u<12$, and otherwise buys pending
-atoms of that arm. Its decisions are then those of the guard on the full
-panel, and on every authorized test panel the replayed atoms already settled
-it (\the\numexpr\fuOrbGuardExtraAtoms+\fuDenseGuardExtraAtoms\relax{} extra
-replays over both backends). With the geometric loss and Open3D it would have
-withheld \fuDenseGeoGuardWithheld{} of the \geoDenseGeoAuth{}
-authorizations, the \fuDenseGeoGuardWithheldHarmful{} harmful ones on the
-audit window, for \fuDenseGeoGuardExtraAtoms{} extra replays, but
-\fuDenseGeoEvalGuardHarmfulLeft{} of the
-\the\numexpr\geoDenseGeoAuth-\fuDenseGeoGuardWithheld\relax{} it kept were
-harmful on the evaluation window; this, too, was found after the fact.
-(iii)~Derive the scale of the loss from $\eta$ and the margin, as
+authorizations and
+\the\numexpr\fuOrbGuardExtraAtoms+\fuDenseGuardExtraAtoms\relax{} extra
+replays. In Study~2 it withdrew \vtGuardWithheldHarm{} harmful and
+\vtGuardWithheldHarmless{} harmless authorizations for \vtGuardExtra{} extra
+replays. (iii)~Derive the scale of the loss from $\eta$ and the margin, as
 $D=0.7\,\eta/\varepsilon$ does, so that the margin has a geometric meaning,
 and check that the replays of the backend stay below the cap; with Open3D they
-did not.
+did not. (iv)~Measure how much independent runs of each configuration differ
+on the audited window, and trust a certificate only when that noise stays
+below $\eta$; otherwise widen $\eta$ or the panel. This last practice comes
+from the exploratory analysis of Study~2 and is untested.
 
 \section{Limitations}
-\emph{Proxy and window.} The certificate concerns the proxy on the audited
-window. The proxy showed no detectable association with $\Delta$ATE, and the
+\emph{Safety.} Study~2 did not confirm that the audit keeps harmful
+authorizations below 10\%: the estimate was \vtRate\% and its upper bound
+\vtUpper\%. The rate was low on EuRoC (\vtEurocRate\%, bound \vtEurocUpper\%)
+and high on TUM (\vtTumRate\%, bound \vtTumUpper\%), and every harmful
+authorization fell in a sequence with run-to-run noise above $\eta$ or with
+lost tracking; that pattern was found after the fact, and $\eta$ on TUM was
+inherited rather than calibrated. On EuRoC the calibration rule stopped at its
+cap with the noise still above $\eta/2$. \emph{Loss and window.} In Study~1 the
+registered proxy showed no detectable association with $\Delta$ATE, and the
 comparisons authorized and then harmful came from saturated panels. The
-geometric re-audit that removed these failures with ORB-SLAM3 is exploratory,
-was designed after the results were known, rests on 16 test units with two
-harmful comparisons, needs a reference for the audited window, did not carry
-over to the evaluation window and failed with Open3D. With
-\diagEvalDefined{} units of defined geometry, of which \diagEvalWithinEta{}
-stayed within $\eta$, the study cannot measure how well the audit stops gross
-failures. \emph{Design.} Most decisions
-concerned the fixed control pair, because the six-point search rarely changed
-the recommendation (\devOrbControls{} of \devOrbUnits{} development and
-\testOrbControls{} of \testOrbUnits{} test units with ORB-SLAM3), so the study
-says more about auditing a fixed pair under unknown coupling than about the
-benefit of transfer. Windows of 300 frames seldom exercise loop closing. Test
-units are held-out sequences, not places: the place check had little
-sensitivity, and TUM test units share place groups with development units. The
-confirmed saving exceeds the threshold by a quarter of a point and depends on
-the metric, the dataset and the panel parameters, and the design capped it at
-about 32\%. \emph{Coupling.} The repeatability study covered one short window;
+geometric loss of Study~2 needs a reference on the audited window, and its
+certificates did not carry over to a later window (\vtLaterRate\% harmful,
+bound \vtLaterUpper\%) any more than those of Study~1. Its definition of harm
+compares ATEs over the frames each configuration tracked, which counts as
+harmful a candidate that tracks more and drifts more. \emph{Nondeterminism.}
+The decision holds for the replays in the panel: with fresh replays it changed
+on \vtLatChanged{} of \vtUnits{} pairs under at least one schedule. \emph{Design.} Study~1 audited mostly a fixed control pair,
+because its search rarely changed the recommendation, and Study~2 audited fixed
+pairs by design, so both say more about auditing a pair under unknown coupling
+than about the benefit of transfer. Windows of 300 frames seldom exercise loop
+closing. Test units are held-out sequences, not places, and both studies
+reused place groups of their development units. The saving confirmed in Study~1
+exceeded its threshold by a quarter of a point; the design capped it at about
+32\%. \emph{Coupling.} The repeatability study covered one short window;
 whether free coupling is a stress test or the typical case elsewhere is
-unknown. \emph{Scale.} The test has 22 units, one machine type and a host that
-was slower during the test than during development. \emph{Safety.} P1 is
-descriptive, because public data with verified licences do not provide enough
-independent places to calibrate the margin.
+unknown. \emph{Scale.} Each study ran on one machine type, with one SLAM
+backend in its confirmatory analysis.
 
 \section{Conclusion}
 Exact early stopping turns a fixed replay panel into an audit that never
 changes the panel's decision, and its theory is simple: certificates are cuts,
 refutations are matchings, and the competitive picture is nearly closed, with
-a gap of $h$ on the refute side. In a preregistered study it saved a small,
-confirmed fraction of replay time. The study also showed that a
-self-referential stability loss can fail on the window it audits, most
-visibly when it saturates. Re-audited with a loss against the reference, the
-same replays gave no harmful authorization on the audited window and a clear
-advantage of the cut rule over a random order, though not for a backend whose
-replays drift beyond the cap. A replay audit is only as good as its loss;
-making the loss trustworthy, and widening the pending part of the panel, is
-where the remaining gains lie.
+a gap of $h$ on the refute side. Two preregistered studies confirmed that it
+saves replay cost, and the second that it beats random orders; batching its
+purchases also saves elapsed time. Whether the decision it delivers is safe
+depends on the loss and on the panel. A self-referential stability loss failed
+on the window it audits. A loss against the reference did better but, tested
+prospectively, still authorized \vtRate\% harmful comparisons, an upper bound
+above the registered 10\%, all where independent runs of a configuration
+differed by more than the tolerance or lost tracking. A replay audit is only
+as good as its loss and as representative as its panel; making both
+trustworthy is where the remaining work lies.
 
 \section*{Acknowledgment}
 \todo{IEEE disclosure of the use of AI-generated content (system, sections and
@@ -1190,7 +1389,8 @@ level of use), to be written and confirmed by the author.}
 \section*{Reproducibility}\label{sec:reproducibility}
 Code, sealed records, tests and the Lean formalization are in the project
 repository under GPL-3.0-or-later, \url{https://github.com/untiojovial/PRISM-BO}.
-The registration is at \url{https://osf.io/49v8u}.
+The registrations are at \url{https://osf.io/49v8u} (Study~1) and
+\url{https://osf.io/zu6g3} (Study~2).
 
 \bibliographystyle{IEEEtranN}
 \bibliography{refs}
@@ -1198,24 +1398,5 @@ The registration is at \url{https://osf.io/49v8u}.
 \appendices
 \input{proofs}
 
-\section{Development decisions}
-\begin{table*}[t]
-\centering
-\caption{Development decisions (descriptive), with the columns of
-Table~\ref{tab:test-units}; harm uses $\eta$ fixed in development.}
-\label{tab:dev-units}
-\footnotesize
-\begin{tabular}{@{}lllrrrrrl@{}}
-\toprule
-Unit & Pair & Decision & $\nu$ & $d$ & Replays & $D$ (\%) & $\Delta$ATE & Harm \\
-\midrule
-\multicolumn{9}{@{}l}{\emph{ORB-SLAM3}} \\
-\rows{generated/devOrb-units.tex}
-\midrule
-\multicolumn{9}{@{}l}{\emph{Open3D dense RGB-D odometry (exploratory)}} \\
-\rows{generated/devDense-units.tex}
-\bottomrule
-\end{tabular}
-\end{table*}
 
 \end{document}
