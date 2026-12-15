@@ -98,3 +98,4 @@ Requiere una distribución TeX con `IEEEtran`, `amsmath`, `amsthm`, `booktabs`, 
 3. **Revisión humana completa** de cada demostración por el autor, y declaración del uso de IA según la política de la revista.
 4. **Revista:** IEEE Transactions on Robotics, por la regla D6 fijada antes del test. Formato adaptado a `IEEEtran` (18 páginas). Falta que el autor confirme en la página de la revista el límite de páginas y la política sobre IA, y decida si publica antes el preprint en arXiv.
 5. **Afiliación y declaración del uso de IA:** las dos marcas `TODO` del manuscrito.
+6. **Registros de OSF públicos:** comprobar que https://osf.io/49v8u (estudio 1) y https://osf.io/zu6g3 (estudio 2) se ven sin iniciar sesión. Si alguno sigue en embargo, levantarlo o dar a los revisores un enlace de solo lectura. Anotar el DOI del estudio 2 en `docs/osf/registro-v3.txt`.
