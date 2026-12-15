@@ -39,9 +39,8 @@
 
   (1 min 25 s): con precios unitarios, la peor razón es exactamente $2n-h$ en todas las celdas con $n\le5$, y con precios de 1 a 5 nunca la supera.
 - **Apéndice:** `proofs.tex` contiene las demostraciones completas, trasladadas de [docs/teoria.md](../docs/teoria.md). La tabla de decisiones de desarrollo del estudio 1, que antes formaba el apéndice B, está ahora junto a su texto (sección VII-C), para no pasar de 18 páginas.
-- **Marcas pendientes, que debe completar el autor:**
-  - la afiliación y el contacto;
-  - la declaración del uso de IA en el agradecimiento, según la política de IEEE.
+- **Autor y declaración de IA:** completados el 15 de diciembre de 2026. La nota al pie da la afiliación (investigador independiente, España), el email y la ausencia de financiación; los agradecimientos declaran el uso de IA según la política de IEEE. El teléfono y la dirección no van en el manuscrito.
+- **Envío:** la carta, el resumen en texto y las palabras clave están en [submission/](submission/). `./arxiv.sh DIRECTORIO` construye y compila el paquete para arXiv. Los pasos para el autor están en [docs/pasos-envio.md](../docs/pasos-envio.md).
 
 **Bibliografía.** El 6 de diciembre de 2026 se cotejaron los metadatos de las 36 primeras entradas de `refs.bib`, y el 7 de diciembre las cuatro sobre pruebas secuenciales:
 
@@ -96,6 +95,6 @@ Requiere una distribución TeX con `IEEEtran`, `amsmath`, `amsthm`, `booktabs`, 
 1. **Resultados de las fases 3, 4 y 5:** incorporados (los de la fase 5, el 15 de diciembre de 2026).
 2. **Prioridad:** las atribuciones a Sui y Tang (2026) están cotejadas con su versión 1 de arXiv. Faltan las fuentes primarias de información con precio que solo conocemos por relatos secundarios, entre ellas Cicalese y Milanič (2011) ([memorando](../docs/fase0-prioridad.md)).
 3. **Revisión humana completa** de cada demostración por el autor, y declaración del uso de IA según la política de la revista.
-4. **Revista:** IEEE Transactions on Robotics, por la regla D6 fijada antes del test. Formato adaptado a `IEEEtran` (18 páginas). Falta que el autor confirme en la página de la revista el límite de páginas y la política sobre IA, y decida si publica antes el preprint en arXiv.
-5. **Afiliación y declaración del uso de IA:** las dos marcas `TODO` del manuscrito.
+4. **Revista:** IEEE Transactions on Robotics, por la regla D6 fijada antes del test. Formato adaptado a `IEEEtran` (18 páginas). Según su página de autores, T-RO cobra 175 $ por cada página que pase de 12 (unos 1050 $ con 18 páginas); la alternativa de D6, Autonomous Robots, es gratuita sin acceso abierto. Decide el autor (paso 0 de [docs/pasos-envio.md](../docs/pasos-envio.md)). Falta que el autor confirme en la página de la revista el límite de páginas y la política sobre IA, y decida si publica antes el preprint en arXiv.
+5. **Afiliación y declaración del uso de IA:** completadas (15 de diciembre de 2026). Falta que el autor lea y confirme la declaración.
 6. **Registros de OSF públicos:** comprobar que https://osf.io/49v8u (estudio 1) y https://osf.io/zu6g3 (estudio 2) se ven sin iniciar sesión. Si alguno sigue en embargo, levantarlo o dar a los revisores un enlace de solo lectura. Anotar el DOI del estudio 2 en `docs/osf/registro-v3.txt`.

@@ -24,7 +24,6 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 % Numbers of the study, generated from results/ (see README.md in this folder).
 \input{generated/devOrb-macros}
 \input{generated/devDense-macros}
@@ -46,7 +45,8 @@
 \begin{document}
 \title{Exact Early Stopping for Replay-Based Comparison of Visual SLAM Configurations under Unknown Run Coupling}
 \author{Eduardo~P\'erez~Gonz\'alez%
-\thanks{\todo{affiliation and contact of the author}}}
+\thanks{E.~P\'erez~Gonz\'alez is an independent researcher in Spain
+(e-mail: eduperez2000g@gmail.com). This work received no external funding.}}
 \maketitle
 
 \begin{abstract}
@@ -1383,8 +1383,15 @@ as good as its loss and as representative as its panel; making both
 trustworthy is where the remaining work lies.
 
 \section*{Acknowledgment}
-\todo{IEEE disclosure of the use of AI-generated content (system, sections and
-level of use), to be written and confirmed by the author.}
+\emph{Use of AI-generated content.} This work was carried out with
+Claude (Anthropic), an AI system used through the Claude Code tool, at a high
+level of involvement. Under the author's direction it designed and ran the
+experiments, wrote the software, the analyses and the Lean~4 formalization,
+drafted the proofs, and wrote the text, tables and figures of all sections of
+this article. The author set the aims of the work, approved and registered the
+protocols, reviewed the article and its proofs, and takes full responsibility
+for its content. The complete history of the work, including every change
+made with the assistant, is public in the repository.
 
 \section*{Reproducibility}\label{sec:reproducibility}
 Code, sealed records, tests and the Lean formalization are in the project

@@ -1,0 +1,19 @@
+Whether a new visual SLAM configuration may replace the incumbent is often decided by
+replaying recorded data under perturbations and comparing a loss. Replays are expensive,
+and since multithreaded backends are not repeatable, the pairing of the two
+configurations’ runs is unknown. We study how to stop such a comparison early without
+ever changing its outcome. The candidate is authorized if, under every coupling, its loss
+exceeds the incumbent’s by more than a margin in at most h of n comparisons. The
+cheapest certificate is a single-threshold cut; the cheapest refutation, a minimum-cost
+matching. For valid and complete online rules we prove lower bounds of 2(h + 1) when
+authorizing and 2n − h when refuting; a balance rule guarantees 2(h+1) and 2n, and the
+cut rule we used n+h+1 and 2n. Two preregistered ORB-SLAM3 studies tested it. In the
+first, on 22 held-out KITTI and TUM RGB-D sequences, it always reached the full panel’s
+decision and saved 12.3% of the replay time (lower bound 10.25%), but the registered
+stability loss did not track trajectory error. The second froze a loss against the
+reference and a saturation guard and audited 600 comparisons on 20 new EuRoC and TUM
+RGB-D sequences: the rule saved 13.2% (lower bound 10.7%), 4.6 points more than random
+orders, but 4.9% of the authorized comparisons were harmful (upper bound 11.8%, above the
+registered 10%), so the safety hypothesis was not confirmed. In an exploratory analysis,
+every harmful authorization fell in a sequence whose run-to-run variation exceeded the
+tolerance or whose tracking failed.

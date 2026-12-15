@@ -1,0 +1,13 @@
+Keywords for the T-RO submission form
+
+The manuscript lists these index terms:
+  SLAM; performance evaluation and benchmarking; parameter tuning;
+  competitive analysis; preregistration.
+
+PaperCept asks you to choose keywords from its own list. Pick the entries
+that match these, for example:
+  - SLAM
+  - Performance Evaluation and Benchmarking
+  - Probability and Statistical Methods
+  - Formal Methods in Robotics and Automation
+If an entry is not in the list, skip it: the index terms in the PDF stay as they are.
